@@ -674,6 +674,7 @@ fn collect_model_inputs(inputs: &BTreeMap<String, Vec<InputBlob>>) -> Result<Vec
                 media_type,
                 role: role.clone(),
                 bytes: blob.bytes.clone(),
+                language: None,
             });
         }
     }
