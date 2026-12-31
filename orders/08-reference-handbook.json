@@ -1,0 +1,23 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000008",
+  "kind": "outline.plan",
+  "zone": "private",
+  "brief": {
+    "topic": "Random-access CLI exit code reference",
+    "aim": "reference",
+    "flow": "random-access",
+    "unit": "pages",
+    "size": [3, 5],
+    "written": {
+      "title": "CLI Exit Codes and Refusals",
+      "parts": [
+        { "id": "exit-codes", "about": "Lookup table for codes 0 through 4.", "role": "reference", "mode": "table", "level": 1, "size": 1 },
+        { "id": "refusal-shape", "about": "RFC 9457 refusal JSON fields.", "role": "reference", "mode": "table", "level": 1, "size": 2 },
+        { "id": "retry-rules", "about": "Idempotency and safe replay matrix.", "role": "reference", "mode": "text", "level": 1, "size": 1 }
+      ]
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

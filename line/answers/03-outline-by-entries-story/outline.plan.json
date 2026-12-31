@@ -1,0 +1,16 @@
+{
+  "title": "Open shutter repair talk",
+  "summary": "Problem-solution outline driven by the contracted craft-arc story.",
+  "parts": [
+    {
+      "id": "problem",
+      "about": "Frame the hidden defect exposed on the bakehouse tray.",
+      "beats": ["crack"]
+    },
+    {
+      "id": "remedy",
+      "about": "Detail the shared stone replacement after opening the shutters.",
+      "beats": ["rebuild"]
+    }
+  ]
+}

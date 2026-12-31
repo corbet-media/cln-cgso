@@ -1,0 +1,25 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000006",
+  "kind": "outline.plan",
+  "zone": "private",
+  "brief": {
+    "topic": "IMRAD report on cache eviction policy",
+    "aim": "inform",
+    "progression": "imrad",
+    "flow": "linear",
+    "unit": "pages",
+    "size": [6, 10],
+    "written": {
+      "title": "S3-FIFO eviction benchmark",
+      "parts": [
+        { "id": "introduction", "about": "State miss-ratio problem under scan workloads.", "role": "context", "mode": "text", "level": 1, "size": 1, "transition": "signpost" },
+        { "id": "methods", "about": "Trace replay setup and memory caps.", "role": "elaboration", "mode": "text", "level": 1, "size": 2, "transition": "preview" },
+        { "id": "results", "about": "Miss-ratio curves across five trace corpora.", "role": "proof", "mode": "visual", "level": 1, "size": 3, "transition": "contrast" },
+        { "id": "discussion", "about": "Limits on small caches and next steps.", "role": "counterpoint", "mode": "text", "level": 1, "size": 2 }
+      ]
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

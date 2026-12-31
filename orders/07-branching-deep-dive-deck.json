@@ -1,0 +1,25 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000007",
+  "kind": "outline.plan",
+  "zone": "private",
+  "brief": {
+    "topic": "Branching technical talk with optional math appendix",
+    "aim": "explain",
+    "progression": "topical",
+    "flow": "branching",
+    "unit": "slides",
+    "size": [6, 10],
+    "written": {
+      "title": "How hash rings rebalance",
+      "parts": [
+        { "id": "premise", "about": "Why naive modulo sharding drops caches.", "role": "hook", "mode": "visual", "level": 1, "size": 2, "transition": "preview" },
+        { "id": "consistent-ring", "about": "Virtual nodes and bounded key movement.", "role": "solution", "mode": "visual", "level": 1, "size": 4, "transition": "signpost" },
+        { "id": "variance-proof", "about": "Optional off-spine Chebyshev bound.", "role": "proof", "mode": "table", "level": 2, "size": 2, "share": 0.0 },
+        { "id": "takeaway", "about": "Pick virtual node count from tail skew.", "role": "summary", "mode": "text", "level": 1, "size": 2 }
+      ]
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

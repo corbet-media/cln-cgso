@@ -1,0 +1,17 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000010",
+  "kind": "outline.plan",
+  "zone": "private",
+  "brief": {
+    "topic": "Causal guide to memory leaks in async workers",
+    "aim": "explain",
+    "progression": "causal",
+    "flow": "linear",
+    "unit": "words",
+    "size": [350, 550],
+    "written": "# Why worker RSS climbs overnight\n\nTracing unbounded channel buffers to stalled consumers.\n\n## symptom (90 words)\n- role: hook\n- mode: text\n- transition: contrast\n- purpose: Show sawtooth memory graph before OOM kill.\n\n## cause (190 words)\n- role: elaboration\n- mode: text\n- transition: signpost\n- purpose: Explain how unbounded mpsc retains closed-connection buffers.\n\n## fix (120 words)\n- role: solution\n- mode: demo\n- purpose: Bound channel capacity and apply backpressure.",
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

@@ -1,0 +1,16 @@
+{
+  "title": "The cracked hearth stone outline",
+  "summary": "Two-part outline carrying the crack and rebuild story beats into problem and remedy.",
+  "parts": [
+    {
+      "id": "problem",
+      "about": "Open with scorched loaves revealing the hidden crack before dawn.",
+      "beats": ["crack"]
+    },
+    {
+      "id": "remedy",
+      "about": "Show Mara and Tomas prying out the split slab together at noon.",
+      "beats": ["rebuild"]
+    }
+  ]
+}

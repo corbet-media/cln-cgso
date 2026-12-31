@@ -1,0 +1,25 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000301",
+  "kind": "outline.plan",
+  "language": "en-GB",
+  "zone": "public",
+  "work": "line-outline-cai",
+  "entries": {
+    "brand": "northline",
+    "outline": "problem-first",
+    "tone": "clear"
+  },
+  "brief": {
+    "topic": "Northline Press release note outline on map cache locking",
+    "title": "Map cache locking fix",
+    "seed": 11,
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T12:00:00.000Z[UTC]"
+}

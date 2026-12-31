@@ -1,0 +1,26 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000009",
+  "kind": "outline.plan",
+  "zone": "private",
+  "brief": {
+    "topic": "Motivated proposal for automated schema checks",
+    "aim": "persuade",
+    "progression": "motivated",
+    "flow": "linear",
+    "unit": "words",
+    "size": [500, 800],
+    "written": {
+      "title": "Gate schema drift in CI",
+      "parts": [
+        { "id": "attention", "about": "Two broken doors shipped silently this week.", "role": "hook", "mode": "text", "level": 1, "size": 80, "transition": "contrast" },
+        { "id": "need", "about": "Manual JSON checks miss nested contract mismatches.", "role": "problem", "mode": "text", "level": 1, "size": 150, "transition": "signpost" },
+        { "id": "satisfaction", "about": "Add schema --check to every repo test target.", "role": "solution", "mode": "text", "level": 1, "size": 180, "transition": "preview" },
+        { "id": "visualization", "about": "Show PR failure caught before merge.", "role": "proof", "mode": "demo", "level": 1, "size": 120, "transition": "direct" },
+        { "id": "action", "about": "Merge the one-line check into ci.toml.", "role": "action", "mode": "text", "level": 1, "size": 80 }
+      ]
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

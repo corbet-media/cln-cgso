@@ -1,0 +1,14 @@
+{
+  "title": "Map cache locking fix",
+  "summary": "Two-part outline explaining the stale lock fault and atomic rename repair.",
+  "parts": [
+    {
+      "id": "problem",
+      "about": "Name the blocked cache build when two writers open the same lock path."
+    },
+    {
+      "id": "remedy",
+      "about": "Show how temporary-file atomic rename unblocks concurrent Northline writers."
+    }
+  ]
+}

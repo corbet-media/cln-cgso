@@ -1,0 +1,25 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000001",
+  "kind": "outline.plan",
+  "zone": "private",
+  "brief": {
+    "topic": "60-second product launch video outline",
+    "title": "Meet the batch cache",
+    "aim": "showcase",
+    "progression": "problem-solution",
+    "flow": "linear",
+    "unit": "seconds",
+    "size": [55, 65],
+    "written": {
+      "title": "Meet the batch cache",
+      "parts": [
+        { "id": "hook", "about": "Show five seconds of blocked CI queue.", "role": "hook", "mode": "visual", "level": 1, "size": 6, "transition": "contrast" },
+        { "id": "demo", "about": "Walk through zero-config remote cache hits.", "role": "solution", "mode": "demo", "level": 1, "size": 42, "transition": "signpost" },
+        { "id": "close", "about": "State latency drop and install command.", "role": "action", "mode": "speech", "level": 1, "size": 12 }
+      ]
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

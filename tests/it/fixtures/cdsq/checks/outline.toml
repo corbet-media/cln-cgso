@@ -1,0 +1,130 @@
+# Checks for cdso/form.toml (outline), in field + part_field order.
+contract = 1
+category = "outline"
+
+[[check]]
+field = "character"
+who = "person"
+how = "Read the finished outline's rendered work blind and check whether its pacing and structure match the adjectives in character, strongest first."
+ask = "Does the work's structure carry the character adjectives listed in character?"
+kept = "The blind reader judges that the structural feel matches character."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Inspect the whole sequence blind to verify whether the defining structural move, turn, or proportion named in signature stands out."
+ask = "Is the defining structural move in signature present in the work?"
+kept = "Reviewer recognises the signature structural move."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect section sequence, pacing, and transitions against every forbidden structural move or habit in never."
+ask = "Is the work free of every structural move forbidden in never?"
+kept = "Zero banned structural habits from never appear."
+reason = "off_brief"
+
+[[check]]
+field = "aim"
+who = "model"
+how = "Read the finished work from start to end and classify what it achieves for its audience (persuade, explain, instruct, inform, reference, or showcase)."
+ask = "Does the finished work serve the audience aim named in aim?"
+kept = "Intended audience aim is clear from the structure."
+reason = "off_brief"
+
+[[check]]
+field = "progression"
+who = "model"
+how = "Map the sequence of major sections and verify their logical ordering matches problem-solution, motivated, answer-first, chronological, topical, comparative, causal, spatial, or imrad."
+ask = "Do the main sections progress in the pattern named by progression?"
+kept = "Section order matches the entry's progression pattern."
+reason = "off_style"
+
+[[check]]
+field = "flow"
+who = "model"
+how = "Inspect links, signposts, and section independence against linear, branching, or random-access flow."
+ask = "Does the structure support audience movement according to flow?"
+kept = "Navigation and self-containment match flow."
+reason = "off_style"
+
+[[check]]
+field = "unit"
+who = "code"
+how = "Inspect the generated work artifact to verify it can be metered in the budgeted unit (seconds, words, slides, or pages)."
+measure = "structure.unit"
+tool = ""
+kept = "Artifact supports and reports size in the entry's unit."
+reason = ""
+
+[[check]]
+field = "size"
+who = "code"
+how = "Measure total size of the finished work in the outline's unit (elapsed seconds, word count, slide count, or page count)."
+measure = "structure.total_size"
+tool = ""
+kept = "Total size lies inside the entry's [min, max] size range."
+reason = ""
+
+# --- Per-part fields ---
+
+[[check]]
+field = "role"
+who = "model"
+how = "Inspect each ordered section against its [[part]] entry and verify it performs that part's structural role (hook, context, claim, problem, solution, proof, elaboration, counterpoint, transition, summary, action, or reference)."
+ask = "Does each part perform the structural role defined in the outline?"
+kept = "Every section fulfills its assigned role."
+reason = "off_style"
+
+[[check]]
+field = "mode"
+who = "model"
+how = "Inspect each part's presentation medium (text, speech, dialogue, demo, visual, table, or break) against its [[part]] definition."
+ask = "Is each part delivered in the mode specified by the outline?"
+kept = "Each part uses its specified delivery mode."
+reason = "off_style"
+
+[[check]]
+field = "part-size"
+who = "code"
+how = "Measure the size of each mapped part in the outline's unit (seconds, words, slides, or pages)."
+measure = "structure.part_size"
+tool = ""
+kept = "Each part's measured size falls inside its [min, max] part-size budget."
+reason = ""
+
+[[check]]
+field = "share"
+who = "code"
+how = "Divide each part's measured size by total work size * 100 to obtain its percentage share."
+measure = "structure.part_share"
+tool = ""
+kept = "Each part's percentage share falls inside its [min, max] share budget."
+reason = ""
+
+[[check]]
+field = "level"
+who = "code"
+how = "Read the heading/section nesting depth of each part (1 for top-level, 2+ for nested sub-parts)."
+measure = "structure.part_level"
+tool = ""
+kept = "Each part sits at its declared outline nesting level."
+reason = ""
+
+[[check]]
+field = "transition"
+who = "model"
+how = "Read the boundary at the end of each non-final part and classify the handoff as direct, signpost, preview, recap, contrast, or pause."
+ask = "Does the handoff at the end of each part match transition?"
+kept = "Part-to-part transitions follow the outline's transition choices."
+reason = "off_style"
+
+[[check]]
+field = "presence"
+who = "model"
+how = "Count how many times each [[part]] appears in the finished work and check against required (1), optional (0..1), one-or-more (>=1), or zero-or-more (>=0)."
+ask = "Do part occurrences in the finished work obey each part's presence rule?"
+kept = "Required parts appear once, optional parts at most once, and repeating parts respect cardinality."
+reason = "off_brief"

@@ -1,0 +1,30 @@
+{
+  "title": "The cracked hearth stone",
+  "premise": "A baker hides a cracked stone until market eve forces an open rebuild.",
+  "characters": ["Mara", "Tomas"],
+  "conflict": "Pride against a cracked hearth stone",
+  "stakes": "Market standing",
+  "change": "Mara unbolts the shutters and rebuilds alongside Tomas",
+  "grounding": "invented",
+  "motifs": ["cracked stone", "iron chisel"],
+  "beats": [
+    {
+      "id": "crack",
+      "title": "Scorched undersides before dawn",
+      "turn": "inciting",
+      "who": ["Mara", "Tomas"],
+      "picture": "Charred loaf bottoms scraped onto an iron tray.",
+      "motifsUsed": ["cracked stone"],
+      "prose": "Before dawn in the cold stone bakehouse, Mara scrapes six burnt loaves off the broad tray behind the heavy wooden hatch. Tomas watches pale ash settle beside the split hearth stone."
+    },
+    {
+      "id": "rebuild",
+      "title": "Open shutters at noon",
+      "turn": "climax",
+      "who": ["Mara", "Tomas"],
+      "picture": "Mara unbolts the shutters and hands Tomas the iron chisel.",
+      "motifsUsed": ["iron chisel"],
+      "prose": "At midday when customers gather outside the yard, Mara unbolts both heavy shutters and calls apprentice Tomas straight to the oven. Together they lift the fractured slab clean with an iron chisel."
+    }
+  ]
+}

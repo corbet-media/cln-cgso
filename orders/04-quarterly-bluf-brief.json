@@ -1,0 +1,26 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000004",
+  "kind": "outline.plan",
+  "zone": "private",
+  "rough": true,
+  "brief": {
+    "topic": "Executive Q4 reliability brief",
+    "aim": "inform",
+    "progression": "answer-first",
+    "flow": "linear",
+    "unit": "slides",
+    "size": [4, 6],
+    "written": {
+      "title": "Q4 Reliability BLUF",
+      "parts": [
+        { "id": "headline", "about": "99.98% uptime and zero data loss.", "role": "claim", "mode": "text", "level": 1, "size": 1, "transition": "preview" },
+        { "id": "metrics", "about": "Latency and error budget chart.", "role": "proof", "mode": "visual", "level": 1, "size": 2, "transition": "direct" },
+        { "id": "risks", "about": "Remaining single-region queue risk.", "role": "counterpoint", "mode": "text", "level": 1, "size": 1, "transition": "signpost" },
+        { "id": "decision", "about": "Approve active-standby failover work.", "role": "action", "mode": "text", "level": 1, "size": 1 }
+      ]
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}

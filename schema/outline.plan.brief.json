@@ -1,0 +1,529 @@
+{
+  "$defs": {
+    "Amount": {
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "type": "string"
+    },
+    "BriefPartHint": {
+      "additionalProperties": false,
+      "description": "Optional part hint supplied by an order.",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "beats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "level": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SizeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "about"
+      ],
+      "type": "object"
+    },
+    "BriefRights": {
+      "additionalProperties": false,
+      "description": "Explicit copyright and audience declaration required on every brief.",
+      "properties": {
+        "audience": {
+          "type": "string"
+        },
+        "holder": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "territories": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "holder",
+        "license",
+        "territories",
+        "audience"
+      ],
+      "type": "object"
+    },
+    "FlowKind": {
+      "description": "Audience movement pattern matching `cdso` `flow`.",
+      "enum": [
+        "linear",
+        "branching",
+        "random-access"
+      ],
+      "type": "string"
+    },
+    "Money": {
+      "additionalProperties": false,
+      "description": "An amount of money, in the form of cai's `price_limit`.",
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "currency": {
+          "description": "ISO 4217, three capital letters.",
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "type": "object"
+    },
+    "OutlineDraft": {
+      "additionalProperties": false,
+      "description": "Structured outline authored directly by the caller (or returned by a model).",
+      "properties": {
+        "aim": {
+          "description": "Audience aim (persuade, explain, instruct, inform, reference, showcase).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "flow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlowKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Audience navigation pattern."
+        },
+        "parts": {
+          "description": "Ordered list of outline parts.",
+          "items": {
+            "$ref": "#/$defs/OutlinePartDraft"
+          },
+          "type": "array"
+        },
+        "progression": {
+          "description": "Section ordering strategy.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "description": "One-sentence summary of the outline.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "Concise title for the outline.",
+          "type": "string"
+        },
+        "unit": {
+          "description": "Metering unit (words, seconds, slides, pages).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "parts"
+      ],
+      "type": "object"
+    },
+    "OutlinePartDraft": {
+      "additionalProperties": false,
+      "description": "One part authored in a structured `written` outline or returned by a model.",
+      "properties": {
+        "about": {
+          "description": "Concrete structural purpose of this part.",
+          "type": "string"
+        },
+        "beats": {
+          "description": "Story beat ids covered by this part.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Lowercase kebab-case part identifier.",
+          "type": "string"
+        },
+        "level": {
+          "description": "Nesting depth (>= 1 for top-level spine).",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mode": {
+          "description": "Delivery mode (text, speech, dialogue, demo, visual, table, break).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "description": "Supporting notes for this part.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "presence": {
+          "description": "Slot cardinality (required, optional, one-or-more, zero-or-more).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "description": "Structural role (hook, context, claim, problem, solution, proof, elaboration, counterpoint, transition, summary, action, reference).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "share": {
+          "description": "Percentage share of the spine (or parent under linear flow; 0 for branching drill-downs).",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "size": {
+          "description": "Budgeted size in the outline's unit.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "slot": {
+          "description": "Template slot id when instantiating a repeatable slot.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transition": {
+          "description": "Inline handoff to the next part (omit on final part, branch ends, and random-access).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "about",
+        "size"
+      ],
+      "type": "object"
+    },
+    "SizeSpec": {
+      "anyOf": [
+        {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      ],
+      "description": "Target size as an exact count or `[min, max]` inclusive range in the outline's unit."
+    },
+    "StorySpec": {
+      "additionalProperties": false,
+      "description": "Story specification contracted out to `story.arc` via `make.parts`.",
+      "properties": {
+        "brief": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "entry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rough": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "share": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "words": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "WrittenOutline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OutlineDraft"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Caller-supplied outline: either a structured object or a JSON/Markdown string."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Order brief for `outline.plan`.",
+  "examples": [
+    {
+      "audience": "Engineers building media generators",
+      "rights": {
+        "audience": "general",
+        "holder": "House",
+        "license": "CC-BY-4.0",
+        "territories": [
+          "001"
+        ]
+      },
+      "size": [
+        450,
+        650
+      ],
+      "title": "Outlines that keep their chain",
+      "topic": "How cgso connects cdso outlines and story parts",
+      "unit": "words",
+      "written": {
+        "parts": [
+          {
+            "about": "Show why flat text prompts lose part budgets.",
+            "id": "hook",
+            "level": 1,
+            "mode": "text",
+            "role": "hook",
+            "size": 90,
+            "transition": "contrast"
+          },
+          {
+            "about": "Walk through cdso fields, story parts, and part marks.",
+            "id": "design-flow",
+            "level": 1,
+            "mode": "text",
+            "role": "solution",
+            "size": 320,
+            "transition": "signpost"
+          },
+          {
+            "about": "Point to cgs conform and the order folder.",
+            "id": "next-step",
+            "level": 1,
+            "mode": "text",
+            "role": "action",
+            "size": 100
+          }
+        ],
+        "summary": "Three-part explainer showing how cdso budgets drive outline parts and marks.",
+        "title": "Outlines that keep their chain"
+      }
+    }
+  ],
+  "properties": {
+    "aim": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "alt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "audience": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "facts": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "flow": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FlowKind"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "goal": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/BriefPartHint"
+      },
+      "type": "array"
+    },
+    "progression": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rights": {
+      "$ref": "#/$defs/BriefRights"
+    },
+    "seed": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "size": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SizeSpec"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "story": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StorySpec"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "topic": {
+      "type": "string"
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "written": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WrittenOutline"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "topic",
+    "rights"
+  ],
+  "title": "Brief",
+  "type": "object"
+}

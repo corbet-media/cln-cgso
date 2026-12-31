@@ -1,0 +1,292 @@
+# Checks for cdst/form.toml (tone), in field order.
+contract = 1
+category = "tone"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Read representative passages of the text and compare overall voice and register against the adjectives in character."
+ask = "Does the prose carry the tone adjectives listed in character?"
+kept = "Overall prose temperament matches character."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Read a short passage blind alongside neutral prose and check whether the single writing habit, syntactic turn, or rhythm named in signature stands out."
+ask = "Is the defining writing habit in signature audible in the prose?"
+kept = "Reader recognises the signature turn or rhythm."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Scan the full text against every banned attitude, rhetorical move, cliché, or forbidden word/phrase listed in never."
+ask = "Is the text completely free of every banned move or word in never?"
+kept = "Zero forbidden attitudes, clichés, or banned words from never appear."
+reason = "off_brief"
+
+# Source: NN/g Four Dimensions of Tone of Voice (https://www.nngroup.com/articles/tone-of-voice-dimensions/)
+[[check]]
+field = "formality"
+who = "model"
+how = "Evaluate grammar, slang, and sentence phrasing across the full text on the formal-to-casual axis (formal, neutral, conversational, casual)."
+ask = "Does the writing stay in the formality register named in the entry?"
+kept = "Register of grammar and diction matches formality throughout."
+reason = "off_style"
+
+[[check]]
+field = "warmth"
+who = "model"
+how = "Judge interpersonal distance and empathy in openings, transitions, and reader-facing remarks (detached, neutral, warm, empathetic)."
+ask = "Does the text feel as detached, neutral, warm, or empathetic as the entry specifies?"
+kept = "Interpersonal warmth matches the entry without turning cold or overly effusive."
+reason = "off_style"
+
+# Source: NN/g Four Dimensions of Tone of Voice (https://www.nngroup.com/articles/tone-of-voice-dimensions/)
+[[check]]
+field = "enthusiasm"
+who = "model"
+how = "Check adjectives, intensifiers, and pacing for excitement vs dry restraint (matter-of-fact, measured, enthusiastic)."
+ask = "Does the prose carry the enthusiasm level described in the entry?"
+kept = "Excitement and restraint match matter-of-fact, measured, or enthusiastic."
+reason = "off_style"
+
+# Source: NN/g Four Dimensions of Tone of Voice (https://www.nngroup.com/articles/tone-of-voice-dimensions/)
+[[check]]
+field = "respect"
+who = "model"
+how = "Assess stance toward the reader and conventions (deferential, respectful, candid, irreverent)."
+ask = "Does the text treat the reader and subject with the respect level named in the entry?"
+kept = "Deference or candour matches the entry without talking down or crossing boundaries."
+reason = "off_style"
+
+[[check]]
+field = "directness"
+who = "model"
+how = "Inspect paragraph openings and requests for preamble/cushioning vs leading with the point (terse, direct, cushioned)."
+ask = "Does the writing get to the point at the speed specified by directness?"
+kept = "Opening structure and cushioning match terse, direct, or cushioned."
+reason = "off_style"
+
+[[check]]
+field = "certainty"
+who = "model"
+how = "Inspect assertions and modal modifiers (may, might, suggests, seems) to judge assertive, balanced, or hedged framing."
+ask = "Does the level of hedging or assertion match certainty?"
+kept = "Claims carry the epistemic force set by assertive, balanced, or hedged."
+reason = "off_style"
+
+[[check]]
+field = "speaker"
+who = "model"
+how = "Check all authorial self-references in the text (we/us/our, I/me/my, third-person brand name, or none)."
+ask = "Does the authorial voice use only the grammatical person set in speaker?"
+kept = "Self-references match first-plural, first-singular, brand-third, or impersonal."
+reason = "off_style"
+
+[[check]]
+field = "reader"
+who = "model"
+how = "Check how the reader is addressed across prose and headings (second-person you/imperatives, third-person the user/one, or impersonal)."
+ask = "Is the reader addressed using the grammatical person specified in reader?"
+kept = "Reader address stays consistent with second-person, third-person, or impersonal."
+reason = "off_style"
+
+[[check]]
+field = "address-form"
+who = "model"
+how = "For languages with T-V pronouns (e.g. German du/Sie, French tu/vous), scan all second-person pronouns and verb inflections for consistency with familiar or polite."
+ask = "Do all second-person pronouns and verbs keep the familiar or polite form?"
+kept = "No mixing between familiar and polite address."
+reason = "off_style"
+
+# Source: IETF BCP 47 / RFC 5646 (https://www.rfc-editor.org/rfc/rfc5646.txt)
+[[check]]
+field = "language-tag"
+who = "code"
+how = "Detect language and check regional spelling variants (e.g. colour/color, -ise/-ize, ß/ss) against the BCP 47 tag."
+measure = "text.language_tag"
+tool = ""
+kept = "Language and regional orthography match language-tag with no mixed locale spellings."
+reason = "language"
+
+# Source: one-shot/craft/lyric.md, most-satisfying-animation/brief/MAKING-OF-REWORK.md, fleet (MIT / CC BY 4.0, Imaginative Prompting); wegoplace (MIT, NeedWright LLC)
+[[check]]
+field = "written-for"
+who = "model"
+how = "Read the text in its intended medium (silent prose, short UI copy/errors, single-pass spoken script, or beat-aligned sung lyric) and verify syntax and symbol use fit written-for."
+ask = "Is the text written cleanly for the medium in written-for?"
+kept = "Sentence completeness, speakability, and symbol use fit prose, ui, spoken, or sung."
+reason = "off_style"
+
+[[check]]
+field = "sentence-structure"
+who = "model"
+how = "Inspect clause linking across paragraphs to classify paratactic (short independent clauses side by side) vs hypotactic (subordinate hierarchies)."
+ask = "Does clause structure match the entry's sentence-structure?"
+kept = "Clause parataxis or subordination matches the entry."
+reason = "off_style"
+
+# Source: Vale metric check / sentence length dispersion (https://docs.vale.sh/checks/metric)
+[[check]]
+field = "sentence-rhythm"
+who = "code"
+how = "Segment prose into sentences, count words per sentence, and compute sample standard deviation (sentence_length_sd) to classify steady vs varied burstiness."
+measure = "text.sentence_length_sd"
+tool = ""
+kept = "Sentence-length dispersion fits the entry's steady or varied band."
+reason = "off_style"
+
+# Source: Vale metric check / WCAG 3.1.5 (https://docs.vale.sh/checks/metric, https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html)
+[[check]]
+field = "sentence-length"
+who = "code"
+how = "Segment prose into sentences, count words per sentence (excluding headings and code blocks), and compute the arithmetic mean."
+measure = "text.sentence_length"
+tool = ""
+kept = "Mean sentence length is close to the entry's target words per sentence (within +/-2 words)."
+reason = "off_style"
+
+# Source: Vale metric check (https://docs.vale.sh/checks/metric)
+[[check]]
+field = "paragraph-length"
+who = "code"
+how = "Split body prose into paragraphs, count sentences in each paragraph, and take the maximum."
+measure = "text.paragraph_length"
+tool = ""
+kept = "No body paragraph exceeds the entry's sentence limit."
+reason = "off_style"
+
+# Source: one-shot/tools/lyric.py:30-151, one-shot/craft/lyric.md (MIT, Imaginative Prompting)
+[[check]]
+field = "line-syllables"
+who = "code"
+how = "Count syllables per lyric line via pronunciation dictionary (CMU pronouncing with vowel-group fallback; omit for prose) and verify counts stay within the entry's line-syllables [min, max] range, flagging rhythmic length outliers (starting heuristic from lyric.py:148-151: > 1.4*median or < 0.6*median when |syl - median| >= 3)."
+measure = "text.line_syllables"
+tool = ""
+kept = "Verse and lyric line syllable counts stay within line-syllables without rhythmic outliers."
+reason = "prosody"
+
+# Source: one-shot/tools/lyric.py:60-142,154-196 (MIT, Imaginative Prompting)
+[[check]]
+field = "rhyme"
+who = "code"
+how = "Check line-end and internal phoneme matches via CMU pronunciation dictionary (perfect, close consonant-group, vowel-only slant, or identical onset+coda) within +/-2 lines against none, end, slant, or internal."
+measure = "text.rhyme"
+tool = ""
+kept = "Line-end and internal rhymes match none, end, slant, or internal without unintentional identical rhymes."
+reason = "prosody"
+
+[[check]]
+field = "grammatical-voice"
+who = "model"
+how = "Classify finite clauses in running prose as active or passive and check whether passive appears only where justified (or dominates when passive)."
+ask = "Does the prose keep the grammatical-voice balance set in the entry?"
+kept = "Grammatical voice matches active, mixed, or passive."
+reason = "off_style"
+
+[[check]]
+field = "tense"
+who = "model"
+how = "Check main verbs in general explanatory statements for alignment with present, past, or future tense."
+ask = "Are general statements written in the default tense set in the entry?"
+kept = "Default verb tense follows present, past, or future without unmotivated tense shifts."
+reason = "off_style"
+
+[[check]]
+field = "vocabulary"
+who = "model"
+how = "Check lexical register against everyday (common concrete words, terms explained), technical (domain terminology), or literary diction."
+ask = "Does word choice fit the entry's vocabulary register?"
+kept = "Diction matches everyday, technical, or literary without unexplained jargon or mismatched slang."
+reason = "off_style"
+
+[[check]]
+field = "concreteness"
+who = "model"
+how = "Evaluate nouns and verbs for concrete physical referents and short Anglo-Saxon verbs vs abstract or Latinate nominalizations."
+ask = "Does word concreteness match the entry's concreteness setting?"
+kept = "Diction maintains the target concrete vs abstract balance."
+reason = "off_style"
+
+[[check]]
+field = "figurative-language"
+who = "model"
+how = "Scan the text for idioms, metaphors, and figurative expressions and judge against literal, light, or figurative."
+ask = "Does the use of metaphors and idioms stay within figurative-language?"
+kept = "Idioms and metaphors are absent for literal, sparse for light, or natural for figurative."
+reason = "off_style"
+
+[[check]]
+field = "contractions"
+who = "code"
+how = "Scan prose for contracted forms (don't, we're, it's) and expandable uncontracted pairs (do not, we are, it is) using lexicon/pattern matching."
+measure = "text.contractions"
+tool = ""
+kept = "Zero contractions for never, natural mix for allowed, or contracted where natural for preferred."
+reason = "off_style"
+
+[[check]]
+field = "prefer-words"
+who = "code"
+how = "For each 'avoid -> prefer' rule in prefer-words, search the text case-insensitively on word boundaries for the avoided term."
+measure = "text.prefer_words"
+tool = ""
+kept = "Zero occurrences of any avoided left-hand term from prefer-words."
+reason = "off_style"
+
+# Source: Vale metric / punctuation count (https://docs.vale.sh/checks/metric)
+[[check]]
+field = "aside-marks"
+who = "code"
+how = "Count em-dashes, en-dashes, parentheses, and semicolons outside code blocks and verify that unlisted marks have count = 0 (and all four have count = 0 when aside-marks = [\"none\"])."
+measure = "text.aside_marks"
+tool = ""
+kept = "Zero occurrences of any mark outside the aside-marks allowlist (and zero of all four when [\"none\"])."
+reason = "off_style"
+
+[[check]]
+field = "heading-case"
+who = "code"
+how = "Extract all headings and classify word capitalisation (ignoring code spans and proper nouns) against sentence, title-ap, title-chicago, or upper."
+measure = "text.heading_case"
+tool = ""
+kept = "Every heading follows the entry's heading-case rule."
+reason = "type"
+
+[[check]]
+field = "list-use"
+who = "model"
+how = "Inspect running prose and section formatting for continuous paragraphs vs bulleted or numbered lists (prose-only, selective, or list-heavy)."
+ask = "Does the balance between continuous prose and lists match list-use?"
+kept = "List frequency matches prose-only, selective, or list-heavy."
+reason = "off_style"
+
+[[check]]
+field = "emphasis"
+who = "code"
+how = "Scan inline prose markup (excluding headings and code blocks) for italics, bold, and all-caps spans and verify only values listed in emphasis appear."
+measure = "text.emphasis"
+tool = ""
+kept = "Only allowed inline emphasis forms appear (and none appear when emphasis = [\"none\"])."
+reason = "off_style"
+
+# Source: Vale metric check (https://docs.vale.sh/checks/metric)
+[[check]]
+field = "exclamation-marks"
+who = "code"
+how = "Count '!' characters outside code blocks and literal quotations across the text."
+measure = "text.exclamation_marks"
+tool = ""
+kept = "Count is 0 for never, <= 1 per piece for rare, or unconstrained for free."
+reason = "off_style"
+
+[[check]]
+field = "emoji"
+who = "code"
+how = "Scan running text and headings for Unicode emoji code points and sequences (Extended_Pictographic) and count per piece."
+measure = "text.emoji"
+tool = ""
+kept = "Count is 0 for never, low/occasional for rare, or unconstrained for free."
+reason = "off_style"

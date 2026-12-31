@@ -1,0 +1,25 @@
+{
+  "contract": 1,
+  "order": "0194e200-0000-7000-8000-000000000005",
+  "kind": "outline.plan",
+  "zone": "private",
+  "brief": {
+    "topic": "Compare SQLite WAL vs Postgres for single-node tools",
+    "aim": "persuade",
+    "progression": "comparative",
+    "flow": "linear",
+    "unit": "words",
+    "size": [700, 1000],
+    "written": {
+      "title": "Single-node store choice",
+      "parts": [
+        { "id": "question", "about": "Frame write concurrency and ops budget.", "role": "problem", "mode": "text", "level": 1, "size": 140, "transition": "signpost" },
+        { "id": "comparison", "about": "Compare latency, backup, and ops across both.", "role": "proof", "mode": "table", "level": 1, "size": 360, "transition": "contrast" },
+        { "id": "tradeoff", "about": "Where multi-host writes force Postgres.", "role": "counterpoint", "mode": "text", "level": 1, "size": 180, "transition": "recap" },
+        { "id": "recommendation", "about": "Start on SQLite WAL with clear migration boundary.", "role": "action", "mode": "text", "level": 1, "size": 120 }
+      ]
+    },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" }
+  },
+  "requestedAt": "2026-12-29T01:00:00.000Z[UTC]"
+}
