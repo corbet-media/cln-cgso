@@ -15,6 +15,7 @@ use crate::outline::{
 };
 use crate::style::{EffectivePlan, Presence, ResolvedOutline};
 use crate::usual;
+use cgs::noun::cdsq_answer as ans;
 
 pub const CHECKS: [(&str, ReasonCode); 11] = [
     ("o.format", ReasonCode::Format),
@@ -29,14 +30,6 @@ pub const CHECKS: [(&str, ReasonCode); 11] = [
     ("o.prefer_words", ReasonCode::OffStyle),
     ("o.heading_case", ReasonCode::Type),
 ];
-
-fn ans(category: &str, field: &str, measure: &str) -> CdsqAnswer {
-    CdsqAnswer {
-        category: category.to_owned(),
-        field: field.to_owned(),
-        measure: Some(measure.to_owned()),
-    }
-}
 
 /// `cdsq` code checks directly answered by each declared `cgso` check.
 pub fn cdsq_answers(id: &str) -> Vec<CdsqAnswer> {
